@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Token Radar — protocols with no token yet, ranked by implied launch value</title>
+<meta name="description" content="A token launch radar: every protocol that records no token, ranked by a stated implied-value model, each with a concrete farm plan.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dish" aria-hidden="true"></span> PRE-TOKEN&nbsp;RADAR</div>
+  <div class="top-meta" id="top-meta">loading snapshot…</div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <h1>Which protocol is worth farming <em>before</em> its token exists?</h1>
+    <p class="lede" id="lede">Scanning the snapshot…</p>
+    <div class="formula" id="formula" aria-label="The implied value model"></div>
+  </div>
+  <div class="stats" id="stats" aria-label="Snapshot totals"></div>
+</section>
+
+<section class="controls" aria-label="Filter and sort the board">
+  <label class="search">Search
+    <input id="q" type="search" placeholder="name, category, chain…" autocomplete="off">
+  </label>
+  <label>Category <select id="f-category"></select></label>
+  <label>Chain <select id="f-chain"></select></label>
+  <label>Tier
+    <select id="f-tier">
+      <option value="">All tiers</option><option>S</option><option>A</option>
+      <option>B</option><option>C</option>
+    </select>
+  </label>
+  <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+  <label class="check"><input id="f-early" type="checkbox"> Early only</label>
+  <label>Sort
+    <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="score">Radar score</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day momentum</option>
+      <option value="age">Longest without a token</option>
+    </select>
+  </label>
+  <button id="reset" type="button">Reset</button>
+</section>
+
+<p class="viewline" id="viewline" role="status"></p>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <div class="board-head" aria-hidden="true">
+      <span>#</span><span>Protocol</span><span>Implied value</span>
+      <span>TVL · 7d</span><span>Score</span><span>Tier</span>
+    </div>
+    <ol class="rows" id="rows"></ol>
+    <button id="more" type="button" hidden>Show the whole board</button>
+  </section>
+
+  <aside class="rail">
+    <section class="panel">
+      <h2>Where the value sits</h2>
+      <p class="panel-note">Total implied value by category. Multiples are the median
+        market-cap/TVL of live-token peers in that category, shrunk to the global median.</p>
+      <div id="cat-chart"></div>
+    </section>
+    <section class="panel">
+      <h2>TVL vs implied value</h2>
+      <p class="panel-note">Each dot is a ranked protocol (log–log). Above the diagonal,
+        the model sees more launch value than raw TVL suggests.</p>
+      <div id="scatter"></div>
+    </section>
+    <section class="panel">
+      <h2>Already live — set aside</h2>
+      <p class="panel-note" id="live-note"></p>
+      <ul class="live-list" id="live-list"></ul>
+    </section>
+  </aside>
+</main>
+
+<section class="method" id="method">
+  <h2>How to read this radar</h2>
+  <div class="method-grid">
+    <div><h3>The model, stated</h3><p id="method-model"></p></div>
+    <div><h3>Watchlist vs early</h3><p id="method-watch"></p></div>
+    <div><h3>Honest limits</h3><p>“Records no token” means the snapshot's DefiLlama record
+      carries no CoinGecko id or ticker — not proof that no token exists. Implied value is a
+      probability-weighted claim from TVL, peers, momentum and age, never a promise, and
+      farming can lose money. Verify every protocol from its official links before funding a wallet.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span id="foot-source"></span>
+  <span>Built as a deterministic program: same snapshot in, same board out. No network, no tracking.</span>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden></aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
